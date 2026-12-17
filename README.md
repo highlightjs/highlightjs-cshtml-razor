@@ -9,37 +9,44 @@ For more about the CSHTML Razor syntax here: https://docs.microsoft.com/en-us/as
 
 ## Usage
 
-Simply include the `Highlight.js` library in your webpage or Node app, then load this module.
+### In a browser
 
-### Static website or simple usage
-Simply load the module after loading Highlight.js. You'll use the minified version found in the dist directory. This module is just a CDN build of the language, so it will register itself as the Javascript is loaded.
+Load a Highlight.js theme, then load Highlight.js before the Razor grammar.
+The grammar registers itself. Use `language-cshtml-razor` on the code block
+and escape HTML tags in the Razor source so they appear as code.
 
 ```html
-<script type="text/javascript" src="/path/to/highlight.min.js"></script>
-<script type="text/javascript" src="/path/to/highlightjs-cshtml-razor/dist/cshtml-razor.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.13.0/styles/default.min.css">
+
+<pre><code class="language-cshtml-razor">&lt;p&gt;@Model.Title&lt;/p&gt;</code></pre>
+
+<script src="https://unpkg.com/@highlightjs/cdn-assets@11.13.0/highlight.min.js"></script>
+<script src="https://unpkg.com/highlightjs-cshtml-razor@2.2.0/dist/cshtml-razor.min.js"></script>
 <script>
-    hljs.highlightAll();
+  hljs.highlightAll();
 </script>
 ```
 
-### Using directly from the UNPKG CDN
+You can also serve the same three files locally.
 
-Add the following script tag in your page:
+### In Node.js
 
-```html
-<script type="text/javascript" src="https://unpkg.com/highlightjs-cshtml-razor/dist/cshtml-razor.min.js"></script>
+```sh
+npm install highlight.js@^11 highlightjs-cshtml-razor@^2
 ```
 
-### With Node or another build system
+Register the grammar, then use `highlight()` to get an HTML string.
 
-If you're using Node / Webpack / Rollup / Browserify, etc, simply require the language module, then register it with Highlight.js.
-   
-```javascript
-var hljs = require('highlightjs');
-var hljsRazor = require('highlightjs-cshtml-razor');
+```js
+const hljs = require('highlight.js');
+const razor = require('highlightjs-cshtml-razor');
 
-hljs.registerLanguage("cshtml-razor", hljsRazor);
-hljs.highlightAll();
+hljs.registerLanguage('cshtml-razor', razor);
+
+const { value } = hljs.highlight('<p>@Model.Title</p>', {
+  language: 'cshtml-razor'
+});
+console.log(value);
 ```
 
 ### License
