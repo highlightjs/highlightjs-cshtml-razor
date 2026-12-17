@@ -53,6 +53,12 @@ describe("CSHTML Razor Tests", () => {
         await testMarkupGeneration("directives");
     });
 
+    it("should keep CRLF together between Razor directives", () => {
+        const code = "@using Microsoft.Extensions\r\n@inherits ComponentBase";
+        const markup = hljs.highlight(code, { language: "cshtml-razor" }).value;
+        markup.should.containEql('\r\n<span class="hljs-built_in">@inherits</span>');
+    });
+
     it("should be detected correctly", async () => {
         var code = await readFile(path.join(__dirname, 'detect', "cshtml-razor", "default.txt"), "utf-8");
         var actual = hljs.highlightAuto(code).language;
