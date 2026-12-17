@@ -113,7 +113,7 @@ module.exports = function(hljs) {
     ]
   };
   const xmlBlocks = getXmlBlocks(hljs, [razorInlineExpression, razorParenthesesBlock]);
-  const razorDirectivesPrefix = "^\\s*@(page|model|using|inherits|inject|layout)";
+  const razorDirectivesPrefix = "^[ \\t]*@(page|model|using|inherits|inject|layout)";
   const razorDirectives = {
     begin: razorDirectivesPrefix + "[^\\r\\n{\\(]*$",
     end: "$",
